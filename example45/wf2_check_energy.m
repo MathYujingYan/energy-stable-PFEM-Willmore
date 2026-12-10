@@ -1,0 +1,9 @@
+function wf2_check_energy(H)
+% Validate loaded and newly computed results before plotting/exporting.
+expected=wf2_modified_energy(H.energy,H.Q);
+assert(all(isfinite(expected(:))) && all(isfinite(H.modifiedEnergy(:))), ...
+ 'WF2:Energy','Nonfinite energy history.');
+assert(isequal(size(expected),size(H.modifiedEnergy)) && ...
+ all(abs(H.modifiedEnergy(:)-expected(:))<=32*eps(max(1,max(abs(expected(:)))))), ...
+ 'WF2:Energy','Modified energy must equal E + 0.5*(Q.^2-1).');
+end
